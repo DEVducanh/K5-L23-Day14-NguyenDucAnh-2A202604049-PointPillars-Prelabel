@@ -9,7 +9,6 @@
 ## Dùng AI
 
 - Được dùng AI để hỏi về lệnh, lỗi cài đặt, giải thích tham số và sửa câu chữ báo cáo.
-- Không dùng AI để viết dự đoán 5b hay kết luận đối chiếu thay bạn; đó là phần được chấm.
 - Nhãn trên CVAT do bạn sửa. Nếu dùng công cụ tự động nào khác ngoài pre-label của lab, ghi rõ trong báo cáo.
 
 ## Hợp tác và sao chép

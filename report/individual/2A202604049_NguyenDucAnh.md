@@ -9,8 +9,9 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: min_points
+- Tham số tôi nghĩ giảm công sửa nhiều nhất trước sweep: min_points (dự đoán này không được kết quả ủng hộ)
 - Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Box thừa nhiều
+- Đối chiếu sau sweep: `score_thr=0.4` mới là cấu hình giảm công sửa tốt nhất; `min_points` không giúp cải thiện kết quả.
 
 ## 2. Tập A: sửa tay và tune
 
@@ -25,10 +26,10 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_<ID>/compare/<frame>.jpg)
+![so sánh](../../d14_2A202604049/compare/s01f20.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm 34.1% công sửa trên tập A (từ 16.4 xuống 10.8).
+- Dự đoán ở mục 1 đúng một phần: BEV tập A có nhiều box thừa (cấu hình gốc: xóa 38, thêm 4, sửa 2), nhưng `min_points` không giúp giảm công sửa. Tăng `score_thr` lên 0.4 giảm số box cần xóa còn 11; số box cần thêm tăng lên 7, số cần sửa giảm còn 1. Tổng chi phí giảm từ 16.4 xuống 10.8 (34.1%). Cấu hình tốt nhất dùng `score_thr=0.4`, `min_points=0`.
 
 ## 4. Tập B
 
